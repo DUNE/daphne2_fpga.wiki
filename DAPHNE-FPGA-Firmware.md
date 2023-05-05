@@ -14,6 +14,10 @@ Whenever possible the binary output files will be attached as a ZIP file to each
 * Spy buffers to capture input and output data
 * Dynamic realtime input channel remapping
 
+# Simulation
+
+Throughout the sources there are various testbench files which are used to simulate firmware modules. There is no "top level" testbench that covers the entire design. Instead, subsections of the design are simulated and tested separately. For example, there is a testbench for a four input streaming sender, and another testbench for a single self triggered sender, and yet another for a group of ten self-triggered senderes.
+
 
 
 
