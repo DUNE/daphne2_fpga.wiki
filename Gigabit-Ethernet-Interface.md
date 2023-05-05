@@ -226,7 +226,7 @@ The GbE interface accesses the user firmware components through a synchronous ad
 
 	0x80000000   Test FIFO, 512 x 64, read-write (64-bit)
 
-	0x90000000   SPI FIFO, 2k x 8, read-write (8-bit ASCII strings )
+	0x90000000   Micocontroller Access via SPI FIFO, 2k x 8, read-write (8-bit ASCII strings )
 
 	0xFFFFFFFF   Reserved for OEI internal settings
 
@@ -238,7 +238,13 @@ The GbE interface accesses the user firmware components through a synchronous ad
 
 # Microcontroller Interface
 
-The FPGA firmware features and SPI slave that is used to communicate with the microcontroller. Two FIFOs are used to attach this slave SPI to the GbE interface. Command strings are written into the CMD FIFO (2k x 8). The command string must be less than 512 bytes ASCII data and terminated with 0x0d (CR) or 0x0a (LF). When the CMD FIFO has some data the SPI slave raises the SPI_IRQ line. The microcontroller then fetches the command string via the SPI interface, does the command, and writes any response string back to the SPI slave, which then stores it into the RES FIFO which can be read by the user through the GbE interface. If the user attempts to read an empty RES FIFO then 0xFF will be returned. This SPI interface between the FPGA and the microcontroller replaces the 100BASE-X Ethernet inteface on the microcontroller.
+The FPGA firmware features an SPI slave that is used to communicate with the microcontroller. This SPI interface between the FPGA and the microcontroller replaces the 100BASE-X Ethernet inteface on the microcontroller.  
+
+Two FIFOs are used to attach this slave SPI to the GbE interface. The two FIFOs called CMD and RES and are memory mapped to a single address. 
+
+## Writing Commands to the Microcontroller 
+
+Command strings are written into the CMD FIFO (2k x 8). The command string must be less than 512 bytes ASCII data and terminated with 0x0d (CR) or 0x0a (LF). When the CMD FIFO has some data the SPI slave raises the SPI_IRQ line. The microcontroller then fetches the command string via the SPI interface, does the command, and writes any response string back to the SPI slave, which then stores it into the RES FIFO which can be read by the user through the GbE interface. If the user attempts to read an empty RES FIFO then 0xFF will be returned. 
 
 Also note that the DAPHNE microcontroller can hard reset the FPGA by pulling the RESETn line LOW momentarily. (There is a command to do this!)
 
