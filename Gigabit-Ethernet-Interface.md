@@ -1,3 +1,18 @@
+# Introduction
+
+The GbE interface is a simple way to access FPGA internal registers and memory buffers from a PC. The GbE interface is always active, but is not required for operation. This interface is intended for slow controls and debugging and provides fast access to various spy buffers and registers. 
+
+## Acknowledgement
+
+This interface is based on the "off the shelf Ethernet Interface" developed at Fermilab by Ryan Rivera and Lorenzo Uplegger. 
+
+## Defaults 
+The default IP address and MAC address is defined in oei/ethernet_interface.vhd and the contents of the one-time programmable EFUSE_USER register in the FPGA. Details on the mapping is in the Hardware section below.
+
+## Interface Details
+
+The GbE interface accesses the user firmware components through a synchronous address data bus (A32D64) and thus all user firmware is memory mapped into this address space. 
+
 # Memory Map
 
 	0x00000000 - 0x00000064 Reserved for OEI internal settings
